@@ -1,0 +1,11 @@
+[project]
+name = "AutoWinInstaller"
+version = "1.4.5"
+description = "A simple automated windows installer written in Python"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "textual",
+    "pydantic",
+    "pyinstaller"
+]
