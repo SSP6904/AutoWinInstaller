@@ -65,7 +65,9 @@ class PartitionSetup(Screen):
     @on(RadioSet.Changed, "#confirm_changes")
     def radio_changed_3(self, event: RadioSet.Changed) -> None:
         if event.pressed.id == "yes":
-            time.sleep(10)
+            self.query_one("#yes", RadioButton).disabled = True
+            self.query_one("#no", RadioButton).disabled = True
+            time.sleep(5)
             self.app.pop_screen()
             self.app.push_screen(PartitionSetupLog())
         if event.pressed.id == "no":
@@ -112,7 +114,7 @@ class PartitionSetupLog(Screen):
                 sys.exit(f"Command failed with error code: {action_mbr.returncode}")
             log_widget.write("[bold red]Command finished.[/]")
             DeleteDiskScript()
-            time.sleep(10)
+            time.sleep(5)
             self.app.pop_screen()
         if disk_type == "GPT":
             script_gpt = WriteDiskScript(
@@ -138,7 +140,7 @@ class PartitionSetupLog(Screen):
                 sys.exit(f"Command failed with error code: {action_gpt.returncode}")
             log_widget.write("[bold red]Command finished.[/]")
             DeleteDiskScript()
-            time.sleep(10)
+            time.sleep(5)
             self.app.pop_screen()
 
 class WriteImageFile(Screen):
@@ -184,7 +186,9 @@ class WriteImageFile(Screen):
     @on(RadioSet.Changed, "#confirm_changes")
     def radio_changed_3(self, event: RadioSet.Changed) -> None:
         if event.pressed.id == "yes":
-            time.sleep(10)
+            self.query_one("#yes", RadioButton).disabled = True
+            self.query_one("#no", RadioButton).disabled = True
+            time.sleep(5)
             self.app.pop_screen()
             self.app.push_screen(WriteImageFileLog())
         if event.pressed.id == "no":
@@ -216,6 +220,7 @@ class WriteImageFileLog(Screen):
         self.sub_title = "Writing the changes"
         self.run_worker(self.AddChanges())
     async def AddChanges(self) -> None:
+        global disk_type
         log_widget = self.query_one(RichLog)
         log_widget.write("[bold green]Starting live command...[/]")
         if disk_type == "MBR":
@@ -254,7 +259,7 @@ class WriteImageFileLog(Screen):
                 sys.exit(f"Command failed with error code: {action_img_2.returncode}")
             log_widget.write("[bold red]Command finished.[/]")
             time.sleep(5)
-            action_boot_2 = await RunStreamCommand([bcdboot, windowsPartitionLetter + ":\\Windows", "/s", bootPartitionLetter + ":", "/f", "UEFI"])
+            action_boot_2 = await RunStreamCommand([bcdboot, windowsPartitionLetter + ":\\Windows", "/s", efiPartitionLetter + ":", "/f", "UEFI"])
             if action_boot_2.stdout:
                 async for line in action_boot_2.stdout:
                     decoded = line.decode().rstrip()
@@ -263,7 +268,6 @@ class WriteImageFileLog(Screen):
             await action_boot_2.wait()
             if action_boot_2.returncode != 0:
                 sys.exit(f"Command failed with error code: {action_boot_2.returncode}")
-            log_widget.write("[bold red]Command finished.[/]")
             log_widget.write("[bold red]Command finished.[/]")
             time.sleep(5)
             self.app.pop_screen()
