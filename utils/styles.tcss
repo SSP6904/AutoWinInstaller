@@ -1,7 +1,37 @@
 Screen {
     align: center middle;
+    layout: vertical;
+}
+Container {
+   
+}
+Button {
+    align: center middle;
+    border: none;
+    min-width: 0;
+    height: 1;
 }
 
 RadioSet {
-    width: 50%;
+    width: 100%;
+}
+PopupModal {
+    align: center middle;
+}
+
+#dialog {
+    padding: 1;
+    border: $primary;
+}
+
+TabbedContent {
+    height: 100%;
+}
+
+TabPane {
+    padding: 1 2;
+}
+
+.break-line {
+    height: 1;
 }
