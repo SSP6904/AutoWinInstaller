@@ -3,9 +3,6 @@ title: FAQ
 description: You might be confused on how to use the application and you may need to get some help on it! Before you ask me what issue you're having, please read the listed questions below!
 ---
 
-## I'm getting the VCRUNTIME140_1.dll error. What do I do?
-Please see this [page](./known-issues.md#visual-c-redistributable-for-visual-studio-2015-2019) in order to resolve this error message!
-
 ## Does this need to be run with admin privileges?
 Yes, this application needs to be run with admin privileges to work properly.
 
